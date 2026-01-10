@@ -1,4 +1,3 @@
-import { StatusBar } from 'expo-status-bar'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
 import { NavigationContainer } from '@react-navigation/native'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
@@ -12,7 +11,6 @@ export default function App() {
       <QueryClientProvider client={queryClient}>
         <NavigationContainer>
           <RootNavigator />
-          <StatusBar style="light" />
         </NavigationContainer>
       </QueryClientProvider>
     </SafeAreaProvider>

@@ -1,11 +1,15 @@
 export const colors = {
-  bg: '#0f172a',
+  bg: '#0c1a1f',
+  bgAlt: '#0f2d32',
   card: 'rgba(255,255,255,0.06)',
+  cardStrong: 'rgba(0,0,0,0.35)',
   border: 'rgba(255,255,255,0.12)',
-  text: '#e2e8f0',
-  textDim: '#94a3b8',
-  accent: '#22d3ee',
-  premium: '#fbbf24',
+  text: '#e7f2f2',
+  textDim: '#9eb6ba',
+  accent: '#3cd0c3',
+  accentSoft: 'rgba(60, 208, 195, 0.18)',
+  premium: '#f7c94a',
+  premiumSoft: 'rgba(247, 201, 74, 0.16)',
   danger: '#f87171',
 }
 
@@ -14,6 +18,7 @@ export const radii = {
   md: 12,
   lg: 16,
   xl: 24,
+  full: 999,
 }
 
 export const spacing = {
@@ -32,5 +37,10 @@ export const shadows = {
     shadowOffset: { width: 0, height: 6 },
     elevation: 6,
   },
+}
+
+export const gradients = {
+  backdrop: ['rgba(5,20,24,0.85)', 'rgba(15,45,50,0.75)', 'rgba(10,25,28,0.9)'],
+  card: ['rgba(255,255,255,0.08)', 'rgba(255,255,255,0.04)'],
 }
 

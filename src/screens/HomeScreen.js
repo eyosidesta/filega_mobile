@@ -1,4 +1,5 @@
 import { View, Text, StyleSheet, FlatList, ActivityIndicator, ScrollView, ImageBackground, Pressable } from 'react-native'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { LinearGradient } from 'expo-linear-gradient'
 import { StatusBar } from 'expo-status-bar'
@@ -10,7 +11,26 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 export default function HomeScreen() {
   const { data = [], isLoading, isError } = useBusinesses()
   const navigation = useNavigation()
-  const featured = data.filter((b) => b.subscription === 'PREMIUM').slice(0, 5)
+  const featureScrollRef = useRef(null)
+  const [autoIndex, setAutoIndex] = useState(0)
+
+  const featured = useMemo(() => data.filter((b) => b.subscription === 'PREMIUM').slice(0, 8), [data])
+  const carousel = featured.length ? featured : data.slice(0, 8)
+
+  useEffect(() => {
+    if (carousel.length <= 1) return
+    const CARD_WIDTH = 260
+    const interval = setInterval(() => {
+      setAutoIndex((prev) => {
+        const next = (prev + 1) % carousel.length
+        if (featureScrollRef.current) {
+          featureScrollRef.current.scrollTo({ x: next * CARD_WIDTH, animated: true })
+        }
+        return next
+      })
+    }, 3500)
+    return () => clearInterval(interval)
+  }, [carousel.length])
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
@@ -43,8 +63,17 @@ export default function HomeScreen() {
             <Text style={styles.sectionTitle}>Popular Choice Places</Text>
             <Text style={styles.linkText}>See all</Text>
           </View>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.featureRow}>
-            {(featured.length ? featured : data.slice(0, 5)).map((item) => (
+          <ScrollView
+            ref={featureScrollRef}
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.featureRow}
+            scrollEventThrottle={16}
+            decelerationRate="fast"
+            snapToInterval={260}
+            snapToAlignment="start"
+          >
+            {carousel.map((item) => (
               <PressableCard
                 key={item.id}
                 item={item}

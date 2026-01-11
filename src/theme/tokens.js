@@ -37,6 +37,13 @@ export const shadows = {
     shadowOffset: { width: 0, height: 6 },
     elevation: 6,
   },
+  lg: {
+    shadowColor: '#000',
+    shadowOpacity: 0.35,
+    shadowRadius: 16,
+    shadowOffset: { width: 0, height: 8 },
+    elevation: 10,
+  },
 }
 
 export const gradients = {

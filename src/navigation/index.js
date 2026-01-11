@@ -72,7 +72,7 @@ export default function RootNavigator() {
   return (
     <Stack.Navigator>
       <Stack.Screen name="Main" component={MainTabs} options={{ headerShown: false }} />
-      <Stack.Screen name="Detail" component={DetailScreen} options={{ title: 'Business' }} />
+      <Stack.Screen name="Detail" component={DetailScreen} options={{ headerShown: false }} />
     </Stack.Navigator>
   )
 }
